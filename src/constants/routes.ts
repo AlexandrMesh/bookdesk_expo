@@ -4,6 +4,7 @@ export const GOALS_ROUTE = 'Goals';
 export const HOME_ROUTE = 'Home';
 export const PROFILE_ROUTE = 'Profile';
 export const ABOUT_ROUTE = 'About';
+export const READING_PACE_ROUTE = 'ReadingPace';
 export const STAT_ROUTE = 'Statistic';
 export const HOME_NAVIGATOR_ROUTE = 'HomeNavigator';
 export const STAT_NAVIGATOR_ROUTE = 'StatNavigator';

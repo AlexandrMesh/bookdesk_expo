@@ -7,17 +7,17 @@ import { useTranslation } from 'react-i18next';
 
 import { useAppDispatch, useAppSelector } from '~hooks';
 
-import { ABOUT_ROUTE } from '~constants/routes';
+import { ABOUT_ROUTE, READING_PACE_ROUTE } from '~constants/routes';
 import { SECONDARY } from '~constants/themes';
 import { useAppUpdates } from '~hooks/useAppUpdates';
 import { resetData } from '~redux/actions/authActions';
 import { getRegistered, getUserId, getUserEmail } from '~redux/selectors/auth';
-import Button from '~UI/Button';
 import { useThemedStyles } from '~theme/useThemedStyles';
+import Button from '~UI/Button';
 
 import LanguageSettings from './LanguageSettings';
-import ThemeSettings from './ThemeSettings';
 import createStyles from './styles';
+import ThemeSettings from './ThemeSettings';
 
 type Props = {
   isUpdateAvailable?: boolean;
@@ -109,6 +109,13 @@ const Profile: FC<Props> = ({ isUpdateAvailable }) => {
                 />
               </View>
             )}
+            <Button
+              theme={SECONDARY}
+              style={[styles.marginBottom, styles.profileButton]}
+              titleStyle={styles.profileButtonTitle}
+              onPress={() => navigation.navigate(READING_PACE_ROUTE)}
+              title={t('readingPace')}
+            />
             <Button
               theme={SECONDARY}
               style={[styles.marginBottom, styles.profileButton]}

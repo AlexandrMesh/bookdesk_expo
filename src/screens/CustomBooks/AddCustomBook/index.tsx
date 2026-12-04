@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useAppDispatch, useAppSelector } from '~hooks';
 
+import { maybeInterstitialAfterAddBook } from '~ads/addBookInterstitial';
 import { COMPLETED, IN_PROGRESS, PLANNED } from '~constants/boardType';
 import { PENDING } from '~constants/loadingStatuses';
 import { COMPLETED_BOOKS_ROUTE, HOME_NAVIGATOR_ROUTE, IN_PROGRESS_BOOKS_ROUTE, PLANNED_BOOKS_ROUTE } from '~constants/routes';
@@ -56,6 +57,11 @@ const AddCustomBook = () => {
   const navigation = useNavigation<any>();
 
   // Устанавливаем статус из параметров навигации при монтировании (только один раз)
+  useEffect(() => {
+    if (!addedCustomBook) return;
+    void maybeInterstitialAfterAddBook();
+  }, [addedCustomBook]);
+
   useEffect(() => {
     const initialStatus = route.params?.initialStatus;
     if (initialStatus) {

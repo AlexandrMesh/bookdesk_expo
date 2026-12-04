@@ -16,5 +16,15 @@
   "themeTitle": "Тема",
   "themeAuto": "Авто",
   "themeLight": "Светлая",
-  "themeDark": "Темная"
+  "themeDark": "Темная",
+  "readingPace": "Дата финиша",
+  "readingPaceHint": "Для книг, которые читаете сейчас: укажите текущую страницу и сколько страниц в день. Дата финиша хранится только на телефоне.",
+  "readingPaceEmpty": "Нет книг в процессе. Сначала перенесите название на полку «читаю».",
+  "readingPaceCurrent": "Текущая страница",
+  "readingPacePerDay": "Страниц в день",
+  "readingPaceTotal": "В книге {{count}} стр.",
+  "readingPaceMissingTotal": "Укажите число страниц при редактировании книги.",
+  "readingPaceNeedPages": "Введите текущую страницу и дневной темп.",
+  "readingPaceDone": "Вы уже на последней странице.",
+  "readingPaceFinish": "Дочитаете {{date}} · осталось {{days}} дн."
 }

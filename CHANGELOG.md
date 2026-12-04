@@ -2,6 +2,13 @@
 
 ## bookdesk
 
+## 6.4.0
+###### 2026-12-04
+- [New] Finish date from the current page and a daily page pace (Profile)
+- [New] Stricter book-cover search when adding a title
+- [Change] Yandex Mobile Ads 8.7.0, Maven repo `maven.yandex.net`, interstitial after a book is added, R8 minify and resource shrink
+- [Change] Optional Android hardware features: portrait and wifi are not required
+
 ## 6.3.1
 ###### 2026-09-27
 - [New] Added local recommended books

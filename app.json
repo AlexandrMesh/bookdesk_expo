@@ -2,7 +2,7 @@
   "expo": {
     "name": "BookDesk",
     "slug": "bookdesk",
-    "version": "6.3.1",
+    "version": "6.4.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "bookdesk",
@@ -33,13 +33,25 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.bookdesk",
       "usesCleartextTraffic": true,
-      "versionCode": 70
+      "versionCode": 71
     },
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "./plugins/withYandexAdsMaven.js",
+      "./plugins/withOptionalHardwareFeatures.js",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class * implements expo.modules.apploader.HeadlessAppLoader { <init>(); }\n-keep class com.facebook.hermes.unicode.** { *; }\n-keep class com.facebook.jni.** { *; }\n-keep class com.swmansion.reanimated.** { *; }\n-keep class com.swmansion.worklets.** { *; }\n-keep class com.yandex.mobile.ads.** { *; }\n-keep class com.yandex.div.** { *; }\n-dontwarn com.yandex.**\n-keepattributes *Annotation*\n-keepattributes Signature\n-keepattributes InnerClasses\n-keepattributes EnclosingMethod"
+          }
+        }
+      ],
       "./plugins/remove-adid-permission",
       "./plugins/withAndroidNetworkSecurityConfig",
       [

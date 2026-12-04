@@ -3,7 +3,7 @@ import React, { FC, lazy, useCallback, useEffect, useMemo, useState } from 'reac
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { BottomTabBar, BottomTabBarProps, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { NavigationContainer, ParamListBase, RouteProp } from '@react-navigation/native';
+import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ import { DAILY } from '~constants/goals';
 import { IDLE, PENDING, SUCCEEDED } from '~constants/loadingStatuses';
 import {
   ABOUT_ROUTE,
+  READING_PACE_ROUTE,
   ADD_CUSTOM_BOOK_NAVIGATOR_ROUTE,
   ADD_GOAL,
   BOOK_NOTE_ROUTE,
@@ -56,6 +57,7 @@ import Home from '~screens/Home';
 import Splash from '~screens/Splash';
 import i18n from '~translations/i18n';
 import { GoalType } from '~types/goals';
+import { scheduleInterstitialPreload } from '~ads/addBookInterstitial';
 import BannerAd from '~UI/BannerAd';
 import { Spinner } from '~UI/Spinner';
 import {
@@ -91,6 +93,7 @@ const AddGoal = lazy(() => import('~screens/Goals/AddGoal'));
 const EditGoal = lazy(() => import('~screens/Goals/EditGoal'));
 const GoalDetails = lazy(() => import('~screens/Goals/GoalDetails'));
 const About = lazy(() => import('~screens/Profile/About'));
+const ReadingPace = lazy(() => import('~screens/Profile/ReadingPace'));
 const Profile = lazy(() => import('~screens/Profile'));
 const Modals = lazy(() => import('~screens/Modals'));
 const DateUpdater = lazy(() => import('~screens/Home/DateUpdater'));
@@ -343,6 +346,13 @@ const ProfileNavigator: FC<ProfileNavigatorProps> = ({ isUpdateAvailable, google
           </InSuspense>
         )}
       </Stack.Screen>
+      <Stack.Screen name={READING_PACE_ROUTE} options={{ title: t('profile:readingPace') }}>
+        {() => (
+          <InSuspense>
+            <ReadingPace />
+          </InSuspense>
+        )}
+      </Stack.Screen>
     </Stack.Navigator>
   );
 };
@@ -499,6 +509,10 @@ const MainNavigator: FC<MainNavigatorProps> = ({ isUpdateAvailable, googlePlayUr
 
 const Main = () => {
   const { t } = useTranslation('common');
+
+  useEffect(() => {
+    return scheduleInterstitialPreload();
+  }, []);
   const [shouldDisplayUnderConstructionView, setShouldDisplayUnderConstructionView] = useState(false);
   const [googlePlayUrl, setGooglePlayUrl] = useState('');
 

@@ -2,90 +2,64 @@ import React from 'react';
 
 import { Dimensions, View } from 'react-native';
 
-import Constants from 'expo-constants';
 import NetInfo from '@react-native-community/netinfo';
+import Constants from 'expo-constants';
+
+import { YANDEX_BANNER_AD_UNIT_ID } from '~constants/ads';
+
+type BannerViewProps = {
+  size: unknown;
+  adRequest: { adUnitId: string };
+  onAdLoaded?: () => void;
+  onAdFailedToLoad?: (event: { nativeEvent?: unknown }) => void;
+};
 
 const BannerAd: React.FC = () => {
-  const [adSize, setAdSize] = React.useState<any>(null);
-  const [BannerViewComponent, setBannerViewComponent] = React.useState<any>(null);
-  const [adRequest, setAdRequest] = React.useState<any>(null);
+  const [adSize, setAdSize] = React.useState<unknown>(null);
+  const [BannerViewComponent, setBannerViewComponent] = React.useState<React.ComponentType<BannerViewProps> | null>(null);
+  const [ready, setReady] = React.useState(false);
   const [isConnected, setIsConnected] = React.useState<boolean | null>(null);
 
   const isExpoGo = Constants.appOwnership === 'expo';
 
   React.useEffect(() => {
-    // Проверяем наличие интернета
     const unsubscribe = NetInfo.addEventListener((state) => {
       setIsConnected(state.isConnected);
     });
-
-    // Получаем начальное состояние
-    NetInfo.fetch().then((state) => {
-      setIsConnected(state.isConnected);
-    });
-
-    return () => {
-      unsubscribe();
-    };
+    NetInfo.fetch().then((state) => setIsConnected(state.isConnected));
+    return () => unsubscribe();
   }, []);
 
   React.useEffect(() => {
-    // Загружаем Yandex Ads только если НЕ в Expo Go и есть интернет
-    if (!isExpoGo && isConnected) {
-      (async () => {
-        try {
-          const { AdRequest, AdTheme, BannerAdSize, BannerView, Gender, Location } = await import('yandex-mobile-ads');
+    if (isExpoGo || !isConnected) return;
+    let cancelled = false;
 
-          const request = new AdRequest({
-            age: '20',
-            contextQuery: 'context-query',
-            contextTags: ['context-tag'],
-            gender: Gender.Male,
-            location: new Location(55.734202, 37.588063),
-            adTheme: AdTheme.Dark,
-            parameters: new Map<string, string>([
-              ['param1', 'value1'],
-              ['param2', 'value2'],
-            ]),
-          });
+    (async () => {
+      try {
+        const { BannerAdSize, BannerView, MobileAds } = require('yandex-mobile-ads');
+        await Promise.resolve(MobileAds.initialize());
+        const size = await BannerAdSize.stickySize(Dimensions.get('window').width);
+        if (cancelled) return;
+        setAdSize(size);
+        setBannerViewComponent(() => BannerView);
+        setReady(true);
+      } catch (error) {
+        console.warn('[YandexAds] banner setup failed', error);
+      }
+    })();
 
-          const size = await BannerAdSize.stickySize(Dimensions.get('window').width);
-
-          setAdRequest(request);
-          setAdSize(size);
-          setBannerViewComponent(() => BannerView);
-        } catch (error) {
-        }
-      })();
-    } else {
-      // Если нет интернета или Expo Go - сбрасываем состояние рекламы
-      setAdSize(null);
-      setBannerViewComponent(null);
-      setAdRequest(null);
-    }
+    return () => {
+      cancelled = true;
+    };
   }, [isExpoGo, isConnected]);
 
-  // В Expo Go, если нет интернета или если реклама не загрузилась - показываем пустой View
-  if (isExpoGo || !isConnected || !adSize || !BannerViewComponent || !adRequest) {
+  if (isExpoGo || !isConnected) return null;
+  if (!ready || !adSize || !BannerViewComponent) {
     return <View />;
   }
 
   const BannerViewComp = BannerViewComponent;
-
-  return (
-    <BannerViewComp
-      size={adSize}
-      adUnitId='R-M-17439463-3'
-      adRequest={adRequest}
-      onAdLoaded={() => {}}
-      onAdFailedToLoad={() => {}}
-      onAdClicked={() => {}}
-      onLeftApplication={() => {}}
-      onReturnToApplication={() => {}}
-      onAdImpression={() => {}}
-      onAdClose={() => {}}
-    />
-  );
+  return <BannerViewComp size={adSize} adRequest={{ adUnitId: YANDEX_BANNER_AD_UNIT_ID }} onAdLoaded={() => {}} onAdFailedToLoad={() => {}} />;
 };
 
 export default BannerAd;

@@ -16,5 +16,15 @@
   "themeTitle": "Theme",
   "themeAuto": "Auto",
   "themeLight": "Light",
-  "themeDark": "Dark"
+  "themeDark": "Dark",
+  "readingPace": "Finish date",
+  "readingPaceHint": "For books you are reading now: enter the page you are on and how many pages you read a day. The finish date stays on this phone.",
+  "readingPaceEmpty": "No books in progress yet. Move a title to the reading shelf first.",
+  "readingPaceCurrent": "Current page",
+  "readingPacePerDay": "Pages a day",
+  "readingPaceTotal": "{{count}} pages in the book",
+  "readingPaceMissingTotal": "Add the page count when you edit the book.",
+  "readingPaceNeedPages": "Enter the current page and a daily pace.",
+  "readingPaceDone": "You are already on the last page.",
+  "readingPaceFinish": "Finish date {{date}} · {{days}} days left"
 }
