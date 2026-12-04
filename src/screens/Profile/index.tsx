@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 
 import { Alert, ScrollView, Text, View } from 'react-native';
 
@@ -14,6 +14,7 @@ import { resetData } from '~redux/actions/authActions';
 import { getRegistered, getUserId, getUserEmail } from '~redux/selectors/auth';
 import { useThemedStyles } from '~theme/useThemedStyles';
 import Button from '~UI/Button';
+import { shareDatabaseExcel } from '~utils/exportDatabaseExcel';
 
 import LanguageSettings from './LanguageSettings';
 import createStyles from './styles';
@@ -57,6 +58,20 @@ const Profile: FC<Props> = ({ isUpdateAvailable }) => {
       ],
       { cancelable: true },
     );
+  };
+
+  const [exportingExcel, setExportingExcel] = useState(false);
+  const exportExcel = async () => {
+    if (exportingExcel) return;
+    setExportingExcel(true);
+    try {
+      await shareDatabaseExcel(language);
+    } catch (error) {
+      console.error('Excel export failed', error);
+      Alert.alert(t('exportExcelFailedTitle'), t('exportExcelFailed'));
+    } finally {
+      setExportingExcel(false);
+    }
   };
 
   const email = useAppSelector(getUserEmail);
@@ -115,6 +130,14 @@ const Profile: FC<Props> = ({ isUpdateAvailable }) => {
               titleStyle={styles.profileButtonTitle}
               onPress={() => navigation.navigate(READING_PACE_ROUTE)}
               title={t('readingPace')}
+            />
+            <Button
+              theme={SECONDARY}
+              disabled={exportingExcel}
+              style={[styles.marginBottom, styles.profileButton]}
+              titleStyle={styles.profileButtonTitle}
+              onPress={exportExcel}
+              title={exportingExcel ? t('exportExcelBusy') : t('exportExcel')}
             />
             <Button
               theme={SECONDARY}

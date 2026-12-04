@@ -25,6 +25,7 @@ The reading diary turns a daily page count into a calendar day, so a trip or a b
 ✍️ Notes and a rating beside each title
 🎯 Daily and monthly page goals
 📅 Finish date from your own pace
+📋 Excel file with the shelf, notes, ratings, and page goals
 📊 Charts for titles and pages across months
 💡 Suggestions drawn from what you already logged
 🌙 Light and dark themes, English and Russian
