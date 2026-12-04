@@ -1,16 +1,16 @@
 # Play listing — en-US
 
-## Title (28)
+## Title (23)
 
-Reading Diary: Novel Tracker
+BookDesk: Reading Diary
 
-## Short (78)
+## Short (67)
 
-See a finish date from the pages you cover a day. Notes and goals stay offline.
+BookDesk — reading diary: book list, notes, and the day you finish.
 
 ## Full
 
-Reading diary keeps every novel you plan, the one open on the nightstand, and the ones already finished — plus a finish date from how many pages you cover in a day. No signup. The shelf stays on the phone.
+📚 BookDesk is a reading diary for every novel you plan, the one open on the nightstand, and the ones already finished — plus a finish date from how many pages you cover in a day. No signup. The shelf stays on the phone.
 
 The reading diary turns a daily page count into a calendar day, so a trip or a book club does not sneak up on the last chapter. Move a title between shelves when you start or close it, and the monthly charts follow that same on-device history.
 
@@ -42,4 +42,4 @@ The reading diary turns a daily page count into a calendar day, so a trip or a b
 ℹ️ About
 This reading diary is an independent log. It does not sell books and is not affiliated with publishers or stores. Cover lookup uses public catalogs and can miss an edition.
 
-Open the shelf and keep your reading diary next to the titles you are actually finishing.
+📱 BookDesk — a reading diary, a book list, and the day you finish at your own pace.

@@ -10,10 +10,10 @@ Reading diary / читательский дневник is a bookshelf log, not 
 
 ```xml
 <en-US>
-[Update] Reading diary adds a finish date, an Excel export of your shelf, and clearer covers when you add a title.
+[Update] BookDesk reading diary adds a finish date, an Excel export of your shelf, and clearer covers when you add a title.
 </en-US>
 <ru-RU>
-[Обновление] Читательский дневник: день, когда дочитаете книгу, выгрузка полки в Excel и точнее обложки при добавлении.
+[Обновление] BookDesk — читательский дневник: день, когда дочитаете книгу, выгрузка полки в Excel и точнее обложки.
 </ru-RU>
 ```
 
@@ -23,9 +23,9 @@ Reading diary / читательский дневник is a bookshelf log, not 
 
 ```xml
 <en-US>
-[Update] Reading diary adds a finish date, an Excel export of your shelf, and clearer covers when you add a title.
+[Update] BookDesk reading diary adds a finish date, an Excel export of your shelf, and clearer covers when you add a title.
 </en-US>
 <ru-RU>
-[Обновление] Читательский дневник: день, когда дочитаете книгу, выгрузка полки в Excel и точнее обложки при добавлении.
+[Обновление] BookDesk — читательский дневник: день, когда дочитаете книгу, выгрузка полки в Excel и точнее обложки.
 </ru-RU>
 ```
